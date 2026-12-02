@@ -1,6 +1,6 @@
 {% set python_min = "3.11" %}
 {% set name = "ptychodus" %}
-{% set version = "1.7.0" %}
+{% set version = "1.9.0" %}
 
 package:
   name: ptychodus-split
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/AdvancedPhotonSource/ptychodus/archive/refs/tags/v{{ version }}.zip
-  sha256: 15a1a83520442855e56a6451c80a2f17ce85418b3a8327643fa557aaf4c93aa0
+  sha256: 76344c2a54113367d094e855d07c72d92e5686761d0b4577d42c3ee6a5d16b17
 
 build:
   number: 0
