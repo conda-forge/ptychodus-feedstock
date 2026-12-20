@@ -6,4 +6,4 @@ conda_build:
   pkg_format: '2'
 bot:
   automerge: false
-  inspection: update-all
+  inspection: update
