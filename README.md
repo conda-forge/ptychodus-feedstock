@@ -192,6 +192,5 @@ Feedstock Maintainers
 =====================
 
 * [@AdvancedPhotonSource/ptychodus](https://github.com/orgs/AdvancedPhotonSource/teams/ptychodus/)
-* [@carterbox](https://github.com/carterbox/)
 * [@stevehenke](https://github.com/stevehenke/)
 
