@@ -1,4 +1,3 @@
-{% set python_min = "3.11" %}
 {% set name = "ptychodus" %}
 {% set version = "1.10.0" %}
 
@@ -94,7 +93,7 @@ outputs:
         - setuptools >=84.1
         - setuptools_scm >=9.2
       run:
-        - certifi> =2026.10.19
+        - certifi >=2026.10.19
         - colorcet
         - h5py >=3
         - hdf5plugin
