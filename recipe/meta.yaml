@@ -1,6 +1,5 @@
-{% set python_min = "3.11" %}
 {% set name = "ptychodus" %}
-{% set version = "1.7.0" %}
+{% set version = "1.10.0" %}
 
 package:
   name: ptychodus-split
@@ -8,7 +7,7 @@ package:
 
 source:
   url: https://github.com/AdvancedPhotonSource/ptychodus/archive/refs/tags/v{{ version }}.zip
-  sha256: 15a1a83520442855e56a6451c80a2f17ce85418b3a8327643fa557aaf4c93aa0
+  sha256: 894e416b5c5e9ac428bd50434073f61b77a69cd7f4a2c506c8cc588ff52342d5
 
 build:
   number: 0
@@ -61,24 +60,47 @@ outputs:
     build:
       noarch: python
       entry_points:
-        - convert-to-ptychodus = ptychodus.cli.convert_to_ptychodus:main
-        - ptychodus = ptychodus.__main__:main
-        - ptychodus-bdp = ptychodus.cli.bdp:main
-        - ptychodus-system-check = ptychodus.cli.system_check:main
+        - ptychodus = "ptychodus.__main__:main"
+        - ptychodus-agent = "ptychodus.agent.cli:main"
+        - ptychodus-enhance-xrf = "ptychodus.cli.enhance_xrf:main"
+        - ptychodus-generate-training-data = "ptychodus.cli.generate_training_data:main"
+        - ptychodus-import = "ptychodus.cli.import_resources:main"
+        - ptychodus-reconstruct = "ptychodus.cli.reconstruct_prepared:main"
+        - ptychodus-reconstruct-12ide = "ptychodus.cli.reconstruct_12ide:main"
+        - ptychodus-reconstruct-26idc = "ptychodus.cli.reconstruct_26idc:main"
+        - ptychodus-reconstruct-2idd = "ptychodus.cli.reconstruct_2idd:main"
+        - ptychodus-reconstruct-2ide = "ptychodus.cli.reconstruct_2ide:main"
+        - ptychodus-reconstruct-34ide = "ptychodus.cli.reconstruct_34ide:main"
+        - ptychodus-reconstruct-batch-lamni = "ptychodus.cli.reconstruct_batch_lamni:main"
+        - ptychodus-reconstruct-bnp = "ptychodus.cli.reconstruct_bnp:main"
+        - ptychodus-reconstruct-foldslice = "ptychodus.cli.reconstruct_foldslice:main"
+        - ptychodus-reconstruct-isn = "ptychodus.cli.reconstruct_isn:main"
+        - ptychodus-reconstruct-lamni = "ptychodus.cli.reconstruct_lamni:main"
+        - ptychodus-reconstruct-pear = "ptychodus.cli.reconstruct_pear:main"
+        - ptychodus-reconstruct-polar = "ptychodus.cli.reconstruct_polar:main"
+        - ptychodus-reconstruct-subprocess = "ptychodus.cli.reconstruct_subprocess:main"
+        - ptychodus-reconstruct-velociprobe = "ptychodus.cli.reconstruct_velociprobe:main"
+        - ptychodus-stream = "ptychodus.cli.stream:main"
+        - ptychodus-system-check = "ptychodus.cli.system_check:main"
+        - ptychodus-train = "ptychodus.cli.train:main"
+        - ptychodus-webapp = "ptychodus.webapp.cli:main"
+        - ptychodus-decompose-xmcd = "ptychodus.cli.decompose_xmcd:main"
 
     requirements:
       host:
         - pip
         - python {{ python_min }}
-        - setuptools >=80
+        - setuptools >=84.1
         - setuptools_scm >=9.2
       run:
+        - certifi >=2026.10.19
         - colorcet
         - h5py >=3
         - hdf5plugin
         - httpx
         - matplotlib-base
-        - mlflow-skinny
+        - mlflow-skinny >=3.17.2
+        - numpy >=2.2
         - numpy
         # conda-only dep with no counterpart in upstream pyproject.toml:
         # conda-forge's pydantic-ai is a thin wrapper over pydantic-ai-slim and
@@ -87,14 +109,12 @@ outputs:
         - openai
         - psutil
         - pydantic
-        - pydantic-ai >=1.0,<3
         - python >={{ python_min }}
         - pyyaml
         - scikit-image
         - scikit-learn
         - scipy
         - tifffile
-        - watchdog
       run_constrained:
         - globus-sdk >=4.5.0
         - globus-compute-sdk
@@ -112,8 +132,6 @@ outputs:
         # One line per entry point: conda-build generates these wrappers from the
         # list above, so an upstream module rename ships broken binaries while a
         # test that only runs `ptychodus --version` stays green.
-        - convert-to-ptychodus --help
-        - ptychodus-bdp --help
         - ptychodus-system-check --help
 
 about:
@@ -127,5 +145,4 @@ about:
 extra:
   recipe-maintainers:
     - AdvancedPhotonSource/ptychodus
-    - carterbox
     - stevehenke
